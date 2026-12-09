@@ -94,6 +94,7 @@ en [docs/DIAGRAMAS.md](docs/DIAGRAMAS.md).
   workflows/           ci, codeql, scorecard, release
   ISSUE_TEMPLATE/      error y mejora (las vulnerabilidades van en privado)
   CODEOWNERS · FUNDING.yml · dependabot.yml · release.yml · pull_request_template.md
+.npmrc                 no instala versiones de npm con menos de 7 días
 docs/
   ADOPTAR_REPO.md · ARQUITECTURA.md · DIAGRAMAS.md · DESPLIEGUE.md · IDIOMAS.md · LEGAL.md · SEGURIDAD_OWASP.md
   adr/                 decisiones de arquitectura, una por archivo

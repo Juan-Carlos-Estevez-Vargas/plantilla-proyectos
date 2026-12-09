@@ -23,6 +23,8 @@ por uno vacío.
   ruta, recuperación de cuenta, errores sin detalles internos, cabeceras y
   auditoría.
 - `.gitignore` con las cachés de PHP; Dependabot con la línea de Docker.
+- Dependabot con `cooldown` de 7 días y `.npmrc` con `min-release-age=7`:
+  no se instalan versiones recién publicadas (Semgrep lo exige).
 
 ## [1.1.0] - 2026-11-05
 
