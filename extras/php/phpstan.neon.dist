@@ -1,0 +1,13 @@
+# Análisis estático. Sube el nivel hasta 8 (o max) a medida que el código lo
+# permita; en código heredado, genera una base con
+# `vendor/bin/phpstan analyse --generate-baseline` y achícala con el tiempo.
+includes:
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+
+parameters:
+    level: 8
+    paths:
+        - src
+        - tests
+    excludePaths:
+        - legacy

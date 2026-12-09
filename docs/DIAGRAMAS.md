@@ -57,7 +57,7 @@ sequenceDiagram
 flowchart LR
   B["Rama"] --> PR["Pull request"]
   PR --> CI["CI: secretos · enlaces · pruebas de scripts<br/>pruebas · auditoría · build"]
-  PR --> CQ["CodeQL"]
+  PR --> CQ["CodeQL<br/>(Semgrep en PHP)"]
   CI -- "verde" --> M["Squash merge"]
   CQ -- "sin alertas" --> M
   M --> D["Despliegue"]

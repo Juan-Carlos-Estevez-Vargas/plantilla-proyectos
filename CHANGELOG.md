@@ -8,6 +8,24 @@ completas de cada versión están en los
 Al crear un proyecto, `scripts/iniciar-proyecto.mjs` reemplaza este archivo
 por uno vacío.
 
+## [Sin publicar]
+
+### Novedades
+
+- CI para PHP: versión fijada con `setup-php`, `composer validate`, formato
+  (Pint o PHP-CS-Fixer), PHPStan y Pest con cobertura mínima de 70 %.
+- Semgrep en CI para proyectos PHP, porque CodeQL no analiza PHP.
+- `extras/php/`: PHPStan, Pint, PHPUnit, scripts de Composer y lo mínimo de
+  seguridad en PHP.
+- `docs/ADOPTAR_REPO.md`: pasos para llevar a la plantilla un repo que ya
+  tiene código, empezando por contener secretos y datos personales.
+- `docs/SEGURIDAD_OWASP.md`: puntos nuevos de CSRF, control de acceso por
+  ruta, recuperación de cuenta, errores sin detalles internos, cabeceras y
+  auditoría.
+- `.gitignore` con las cachés de PHP; Dependabot con la línea de Docker.
+- Dependabot con `cooldown` de 7 días y `.npmrc` con `min-release-age=7`:
+  no se instalan versiones recién publicadas (Semgrep lo exige).
+
 ## [1.1.0] - 2026-11-05
 
 ### Novedades

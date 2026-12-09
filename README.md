@@ -94,10 +94,12 @@ en [docs/DIAGRAMAS.md](docs/DIAGRAMAS.md).
   workflows/           ci, codeql, scorecard, release
   ISSUE_TEMPLATE/      error y mejora (las vulnerabilidades van en privado)
   CODEOWNERS · FUNDING.yml · dependabot.yml · release.yml · pull_request_template.md
+.npmrc                 no instala versiones de npm con menos de 7 días
 docs/
-  ARQUITECTURA.md · DIAGRAMAS.md · DESPLIEGUE.md · IDIOMAS.md · LEGAL.md · SEGURIDAD_OWASP.md
+  ADOPTAR_REPO.md · ARQUITECTURA.md · DIAGRAMAS.md · DESPLIEGUE.md · IDIOMAS.md · LEGAL.md · SEGURIDAD_OWASP.md
   adr/                 decisiones de arquitectura, una por archivo
 extras/i18n-react/     base de idiomas para copiar en src/ (opcional)
+extras/php/            PHPStan, Pint, PHPUnit y scripts de Composer para proyectos PHP
 scripts/               secretos, enlaces e inicio del proyecto, con sus pruebas
 ```
 
@@ -122,7 +124,7 @@ tenga su propio comando (por ejemplo `npm run check`), se reemplaza ese paso.
 | --- | --- |
 | `package.json` | `npm ci`, `npm audit`, typecheck, lint, pruebas y build |
 | `pom.xml` / `gradlew` | `mvn verify` / `./gradlew build` |
-| `composer.json` | `composer install`, `composer audit`, PHPUnit |
+| `composer.json` | PHP 8.4, `composer validate`, `composer audit`, Pint o PHP-CS-Fixer, PHPStan, Pest (cobertura ≥ 70 %) o PHPUnit, y Semgrep en lugar de CodeQL |
 | `pyproject.toml` / `requirements.txt` | `pip-audit` y pytest |
 | `CMakeLists.txt` | build y CTest |
 | Nada de lo anterior | Solo secretos, enlaces y pruebas de los scripts |
@@ -135,6 +137,8 @@ tenga su propio comando (por ejemplo `npm run check`), se reemplaza ese paso.
 | [Diagramas](docs/DIAGRAMAS.md) | Diagramas en Mermaid de la arquitectura y de cada flujo |
 | [Despliegue](docs/DESPLIEGUE.md) | Cómo montarlo, variables, versiones y vuelta atrás |
 | [Seguridad](docs/SEGURIDAD_OWASP.md) | Estado de cada punto de seguridad |
+| [Adoptar un repo existente](docs/ADOPTAR_REPO.md) | Cómo llevar a la plantilla un proyecto que ya tiene código |
+| [Base PHP](extras/php/README.md) | Calidad y seguridad mínimas para proyectos PHP |
 | [Legal](docs/LEGAL.md) | Privacidad, datos personales y licencias |
 | [Idiomas](docs/IDIOMAS.md) | Detección del idioma, selector y diccionarios |
 | [Decisiones (ADR)](docs/adr/README.md) | Por qué se eligió cada pieza importante |
