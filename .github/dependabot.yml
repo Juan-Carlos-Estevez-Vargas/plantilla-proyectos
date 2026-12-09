@@ -15,6 +15,7 @@ updates:
   # - package-ecosystem: gradle     # Java (build.gradle)
   # - package-ecosystem: composer   # PHP
   # - package-ecosystem: pip        # Python
+  # - package-ecosystem: docker     # Dockerfile y docker-compose
   #   directory: /
   #   schedule:
   #     interval: weekly
