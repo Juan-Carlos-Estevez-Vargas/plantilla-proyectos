@@ -36,6 +36,20 @@ un issue. Al participar aceptas el [código de conducta](CODE_OF_CONDUCT.md).
 | `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` | Lo demás | Sube el parche |
 | `feat!` o `BREAKING CHANGE:` | Cambio incompatible | Sube la versión mayor |
 
+## Autoría de los commits
+
+- Todo commit va a nombre de la persona dueña del proyecto (o de quien lo hizo),
+  con su correo `noreply` de GitHub.
+- La coautoría de una IA o de otra persona (`Co-Authored-By:` y líneas como
+  `Claude-Session:`) **no va en todos los commits**: solo en los que esa
+  persona o herramienta escribió una parte importante del cambio, por ejemplo
+  una funcionalidad o una corrección con su prueba.
+- No llevan coautoría los cambios pequeños o mecánicos: configuración,
+  versiones de dependencias, formato, textos y documentación corta.
+- Con squash merge, el commit final del PR conserva la coautoría solo si
+  algún commit del PR la tenía y se justifica; si no, se borra del mensaje al
+  fusionar.
+
 ## Reglas que no se negocian
 
 - Nada de claves ni datos personales en el repo: van en `.env` (ignorado) o

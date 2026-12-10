@@ -14,12 +14,29 @@ updates:
     groups:
       acciones:
         patterns: ["*"]
+  # Dependabot no sabe qué versiones soporta el proyecto: puede proponer una
+  # versión del lenguaje o del framework que todavía no es compatible (por
+  # ejemplo PHP 8.6 con Laravel 13). Por eso cada ecosistema lleva `ignore`:
+  #   - Saltos mayores de librerías y frameworks: se hacen a mano con su guía.
+  #       ignore:
+  #         - dependency-name: "*"
+  #           update-types: ["version-update:semver-major"]
+  #   - Imagen del lenguaje fuera del rango soportado (Dockerfile):
+  #       ignore:
+  #         - dependency-name: php          # o node, python, eclipse-temurin
+  #           versions: [">= 8.6"]
+  #   - Base de datos fuera de su rama LTS (compose.yaml, ecosistema docker-compose):
+  #       ignore:
+  #         - dependency-name: mariadb      # o postgres, mysql
+  #           update-types: ["version-update:semver-major"]
+  # Al subir de versión a mano, actualiza estas reglas, el Dockerfile, el CI y el README.
   # - package-ecosystem: npm        # JS / TS
   # - package-ecosystem: maven      # Java (pom.xml)
   # - package-ecosystem: gradle     # Java (build.gradle)
   # - package-ecosystem: composer   # PHP
   # - package-ecosystem: pip        # Python
-  # - package-ecosystem: docker     # Dockerfile y docker-compose
+  # - package-ecosystem: docker     # Dockerfile
+  # - package-ecosystem: docker-compose  # compose.yaml
   #   directory: /
   #   schedule:
   #     interval: weekly
