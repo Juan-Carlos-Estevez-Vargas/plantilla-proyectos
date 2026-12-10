@@ -12,6 +12,15 @@ por uno vacío.
 
 ### Novedades
 
+- CI para Java: versión fijada con `setup-java` (21, caché de Maven o
+  Gradle) y `./mvnw verify` cuando el proyecto trae el Maven Wrapper.
+- CodeQL con `build-mode: none`, para analizar Java sin compilar.
+- `extras/java/`: fragmentos de `pom.xml` (Spotless, `-Werror`, JaCoCo con
+  mínimo de 70 %, Flyway), `application.yml` seguro y una configuración de
+  Spring Security 7 con CSRF, CSP, HSTS y HTTPS en producción.
+- `docs/SEGURIDAD_OWASP.md`: puntos nuevos de autorización por dueño (IDOR),
+  inyección en CSV exportado y redirecciones solo internas.
+
 - CI para PHP: versión fijada con `setup-php`, `composer validate`, formato
   (Pint o PHP-CS-Fixer), PHPStan y Pest con cobertura mínima de 70 %.
 - Semgrep en CI para proyectos PHP, porque CodeQL no analiza PHP.

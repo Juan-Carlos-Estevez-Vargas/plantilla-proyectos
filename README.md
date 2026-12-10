@@ -100,6 +100,7 @@ docs/
   adr/                 decisiones de arquitectura, una por archivo
 extras/i18n-react/     base de idiomas para copiar en src/ (opcional)
 extras/php/            PHPStan, Pint, PHPUnit y scripts de Composer para proyectos PHP
+extras/java/           Spotless, JaCoCo, Flyway, Spring Security y application.yml para Spring Boot
 scripts/               secretos, enlaces e inicio del proyecto, con sus pruebas
 ```
 
@@ -123,7 +124,7 @@ tenga su propio comando (por ejemplo `npm run check`), se reemplaza ese paso.
 | Si encuentra | Corre |
 | --- | --- |
 | `package.json` | `npm ci`, `npm audit`, typecheck, lint, pruebas y build |
-| `pom.xml` / `gradlew` | `mvn verify` / `./gradlew build` |
+| `pom.xml` / `gradlew` | Java 21 con `setup-java`; `./mvnw verify` (o `mvn verify`) / `./gradlew build` |
 | `composer.json` | PHP 8.4, `composer validate`, `composer audit`, Pint o PHP-CS-Fixer, PHPStan, Pest (cobertura ≥ 70 %) o PHPUnit, y Semgrep en lugar de CodeQL |
 | `pyproject.toml` / `requirements.txt` | `pip-audit` y pytest |
 | `CMakeLists.txt` | build y CTest |
@@ -139,6 +140,7 @@ tenga su propio comando (por ejemplo `npm run check`), se reemplaza ese paso.
 | [Seguridad](docs/SEGURIDAD_OWASP.md) | Estado de cada punto de seguridad |
 | [Adoptar un repo existente](docs/ADOPTAR_REPO.md) | Cómo llevar a la plantilla un proyecto que ya tiene código |
 | [Base PHP](extras/php/README.md) | Calidad y seguridad mínimas para proyectos PHP |
+| [Base Java / Spring](extras/java/README.md) | Calidad y seguridad mínimas para proyectos Spring Boot |
 | [Legal](docs/LEGAL.md) | Privacidad, datos personales y licencias |
 | [Idiomas](docs/IDIOMAS.md) | Detección del idioma, selector y diccionarios |
 | [Decisiones (ADR)](docs/adr/README.md) | Por qué se eligió cada pieza importante |

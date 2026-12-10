@@ -5,6 +5,7 @@
 #   3. Corre las pruebas de los scripts (scripts/*.test.mjs).
 #   4. Detecta el stack por sus archivos y corre sus pruebas y su auditoría
 #      de dependencias. En PHP también formato, PHPStan y cobertura mínima.
+#      En Java fija la versión con setup-java y usa ./mvnw si existe.
 #      Cuando el proyecto tenga su propio comando (por ejemplo
 #      `npm run check`), reemplaza el paso "Pruebas" por ese comando.
 #   5. En PHP, Semgrep hace el análisis de seguridad que CodeQL no cubre.
@@ -41,6 +42,13 @@ jobs:
           php-version: "8.4"
           coverage: pcov
           tools: composer:v2
+      # Java fijado: la misma versión que <java.version> en pom.xml (o en build.gradle).
+      - if: ${{ hashFiles('pom.xml', 'build.gradle', 'build.gradle.kts') != '' }}
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: ${{ hashFiles('pom.xml') != '' && 'maven' || 'gradle' }}
       - name: Sin secretos en el repo ni en el historial
         run: node scripts/check-secrets.mjs --history
       - name: Enlaces internos de la documentación
@@ -59,7 +67,11 @@ jobs:
             npm test --if-present
             npm run --if-present build
           fi
-          if [ -f pom.xml ]; then ran=1; mvn -B -ntp verify; fi
+          # Con el Maven Wrapper se usa la versión de Maven del proyecto.
+          if [ -f pom.xml ]; then
+            ran=1
+            if [ -f mvnw ]; then chmod +x mvnw; ./mvnw -B -ntp verify; else mvn -B -ntp verify; fi
+          fi
           if [ -f gradlew ]; then ran=1; chmod +x gradlew; ./gradlew build; fi
           if [ -f composer.json ]; then
             ran=1; composer validate --strict
