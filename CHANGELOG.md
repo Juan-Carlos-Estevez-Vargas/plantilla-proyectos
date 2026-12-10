@@ -13,8 +13,9 @@ por uno vacío.
 ### Novedades
 
 - `dependabot-auto-merge.yml`: fusiona con squash los PR de Dependabot cuando
-  el flujo `CI` de ese PR pasa. Comprueba autor, SHA probado y que no sea una
-  versión mayor, y no ejecuta código del PR.
+  el flujo `CI` de ese PR pasa. Comprueba autor y SHA probado, solo fusiona lo
+  que Dependabot marca como menor o de parche (las imágenes de Docker no traen
+  ese dato y se revisan a mano) y no ejecuta código del PR.
 - CI para Java: versión fijada con `setup-java` (21, caché de Maven o
   Gradle) y `./mvnw verify` cuando el proyecto trae el Maven Wrapper.
 - CodeQL con `build-mode: none`, para analizar Java sin compilar.
