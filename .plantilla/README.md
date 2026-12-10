@@ -131,7 +131,7 @@ GitHub también muestra el botón **Sponsor** del repositorio
 ## Primeros pasos de la plantilla
 
 - [ ] Reemplazar `NOMBRE-DEL-REPO` y `NOMBRE DEL PROYECTO` en todos los archivos (`node scripts/iniciar-proyecto.mjs` lo hace solo)
-- [ ] Dejar en `.github/dependabot.yml` solo los ecosistemas que use el proyecto
+- [ ] Dejar en `.github/dependabot.yml` solo los ecosistemas que use el proyecto, con `ignore` para las versiones que el proyecto no soporta (lenguaje, base de datos y saltos mayores)
 - [ ] Ajustar los lenguajes de `.github/workflows/codeql.yml` (CodeQL y Scorecard solo corren en repos públicos; en uno privado se saltan solos)
 - [ ] Cambiar el paso «Pruebas» de `.github/workflows/ci.yml` por el comando propio del proyecto cuando exista (por ejemplo `npm run check`)
 - [ ] GitHub → Settings → General: permitir solo *squash merge* y borrar ramas al fusionar
