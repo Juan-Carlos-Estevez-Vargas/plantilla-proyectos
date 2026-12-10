@@ -1,0 +1,112 @@
+<!--
+  Fragmentos para pegar en el pom.xml de un proyecto Spring Boot 4 con Java 21.
+  Con ellos `./mvnw verify` revisa formato, compila con -Werror, corre las
+  pruebas y falla si la cobertura baja del 70 %. El CI de la plantilla ya corre
+  `./mvnw -B -ntp verify` cuando encuentra el pom.xml.
+-->
+
+<!-- 1. En <properties>: la misma versión de Java que en .github/workflows/ci.yml -->
+<properties>
+    <java.version>21</java.version>
+    <jacoco.version>0.8.16</jacoco.version>
+    <spotless.version>3.12.0</spotless.version>
+    <cobertura.minima>0.70</cobertura.minima>
+</properties>
+
+<!-- 2. Dependencias de seguridad, validación, migraciones y pruebas.
+     En Spring Boot 4 los starters de prueba van por módulo. -->
+<dependencies>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-security</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-validation</artifactId>
+    </dependency>
+    <!-- Migraciones versionadas: src/main/resources/db/migration/V1__esquema_inicial.sql -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-flyway</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-webmvc-test</artifactId>
+        <scope>test</scope>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-security-test</artifactId>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
+
+<!-- 3. En <build><plugins> -->
+<plugins>
+    <!-- Compilación estricta: cualquier advertencia rompe el build. -->
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+            <compilerArgs>
+                <arg>-Xlint:all,-processing,-serial</arg>
+                <arg>-Werror</arg>
+            </compilerArgs>
+        </configuration>
+    </plugin>
+    <!-- Formato: `./mvnw spotless:apply` lo arregla; `verify` falla si falta. -->
+    <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <version>${spotless.version}</version>
+        <configuration>
+            <java>
+                <palantirJavaFormat/>
+                <removeUnusedImports/>
+                <importOrder/>
+            </java>
+        </configuration>
+        <executions>
+            <execution>
+                <goals><goal>check</goal></goals>
+                <phase>validate</phase>
+            </execution>
+        </executions>
+    </plugin>
+    <!-- Cobertura con mínimo. -->
+    <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>${jacoco.version}</version>
+        <executions>
+            <execution>
+                <id>preparar</id>
+                <goals><goal>prepare-agent</goal></goals>
+            </execution>
+            <execution>
+                <id>informe</id>
+                <phase>verify</phase>
+                <goals><goal>report</goal></goals>
+            </execution>
+            <execution>
+                <id>minimo</id>
+                <phase>verify</phase>
+                <goals><goal>check</goal></goals>
+                <configuration>
+                    <rules>
+                        <rule>
+                            <element>BUNDLE</element>
+                            <limits>
+                                <limit>
+                                    <counter>LINE</counter>
+                                    <value>COVEREDRATIO</value>
+                                    <minimum>${cobertura.minima}</minimum>
+                                </limit>
+                            </limits>
+                        </rule>
+                    </rules>
+                </configuration>
+            </execution>
+        </executions>
+    </plugin>
+</plugins>
