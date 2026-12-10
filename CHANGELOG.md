@@ -12,6 +12,13 @@ por uno vacío.
 
 ### Novedades
 
+- `docs/RENDIMIENTO.md`: diseño adaptable desde 320 px, PWA y velocidad, con
+  cómo revisarlo con Playwright.
+- `extras/php/`: `php.ini` con OPcache, Apache con compresión y caché,
+  `entrypoint.sh`, middleware de cabeceras, límites de peticiones y URL de
+  archivos con versión para Laravel.
+- Seguridad: cómo cumplir rate limiting, Argon2id, cifrado en la base, rotación
+  de llaves y cookie `__Host-`.
 - CI para PHP: versión fijada con `setup-php`, `composer validate`, formato
   (Pint o PHP-CS-Fixer), PHPStan y Pest con cobertura mínima de 70 %.
 - Semgrep en CI para proyectos PHP, porque CodeQL no analiza PHP.
