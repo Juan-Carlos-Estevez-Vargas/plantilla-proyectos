@@ -41,7 +41,7 @@ script en Python o un ejercicio en C++.
 
 | Área | Qué incluye | Dónde |
 | --- | --- | --- |
-| Seguridad | Buscador de secretos sobre archivos, historial y build; CodeQL; OpenSSF Scorecard; Dependabot; política de reporte privado; tabla OWASP | [`scripts/check-secrets.mjs`](scripts/check-secrets.mjs), [`.github/workflows/`](.github/workflows/), [SECURITY.md](SECURITY.md), [SEGURIDAD_OWASP.md](docs/SEGURIDAD_OWASP.md) |
+| Seguridad | Buscador de secretos sobre archivos, historial y build; CodeQL; OpenSSF Scorecard; Dependabot con fusión automática si el CI pasa; política de reporte privado; tabla OWASP | [`scripts/check-secrets.mjs`](scripts/check-secrets.mjs), [`.github/workflows/`](.github/workflows/), [SECURITY.md](SECURITY.md), [SEGURIDAD_OWASP.md](docs/SEGURIDAD_OWASP.md) |
 | CI | Detecta el stack y corre pruebas, auditoría de dependencias y build; revisa los enlaces de la documentación | [`ci.yml`](.github/workflows/ci.yml) |
 | Versiones | Conventional Commits, SemVer, release automático al subir un tag `vX.Y.Z`, notas agrupadas y CHANGELOG | [`release.yml`](.github/workflows/release.yml), [CHANGELOG.md](CHANGELOG.md) |
 | Documentación | README del proyecto con todas sus secciones, arquitectura, despliegue, legal, decisiones (ADR) | [`.plantilla/README.md`](.plantilla/README.md), [`docs/`](docs/) |
@@ -91,7 +91,7 @@ en [docs/DIAGRAMAS.md](docs/DIAGRAMAS.md).
 ```
 .plantilla/            README del proyecto (el script lo pone en la raíz) e imagen para compartir
 .github/
-  workflows/           ci, codeql, scorecard, release
+  workflows/           ci, codeql, scorecard, release, dependabot-auto-merge
   ISSUE_TEMPLATE/      error y mejora (las vulnerabilidades van en privado)
   CODEOWNERS · FUNDING.yml · dependabot.yml · release.yml · pull_request_template.md
 .npmrc                 no instala versiones de npm con menos de 7 días
