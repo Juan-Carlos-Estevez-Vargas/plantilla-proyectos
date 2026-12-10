@@ -27,7 +27,7 @@ Estado de cada punto del plan general. Leyenda: ✅ cumplido · 🟡 parcial · 
 | Forzar HTTPS | ❌ | | |
 | Cabeceras de seguridad | ❌ | | |
 | Auditoría de acciones de administración | ❌ | | |
-| Escanear dependencias | 🟡 | Dependabot + auditoría en CI | CI |
+| Escanear dependencias | 🟡 | Dependabot + auditoría en CI; sus PR se fusionan solos (squash) cuando el CI del PR pasa, salvo versiones mayores | CI, `dependabot-auto-merge.yml` |
 | Análisis de código | ✅ | CodeQL en cada PR y cada semana; en PHP, Semgrep en CI (CodeQL no lo soporta) | `codeql.yml`, `ci.yml` |
 | Puntaje de prácticas del repo | ✅ | OpenSSF Scorecard | `scorecard.yml` |
 | Mínimo privilegio en CI | ✅ | `permissions: contents: read` por defecto; escritura solo en el job que la necesita | `.github/workflows/` |
