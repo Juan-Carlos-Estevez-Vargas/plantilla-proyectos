@@ -12,6 +12,13 @@ por uno vacío.
 
 ### Novedades
 
+- `docs/RENDIMIENTO.md`: diseño adaptable desde 320 px, PWA y velocidad, con
+  cómo revisarlo con Playwright.
+- `extras/php/`: `php.ini` con OPcache, Apache con compresión y caché,
+  `entrypoint.sh`, middleware de cabeceras, límites de peticiones y URL de
+  archivos con versión para Laravel.
+- Seguridad: cómo cumplir rate limiting, Argon2id, cifrado en la base, rotación
+  de llaves y cookie `__Host-`.
 - `dependabot-auto-merge.yml`: fusiona con squash los PR de Dependabot cuando
   el flujo `CI` de ese PR pasa. Comprueba autor y SHA probado, solo fusiona lo
   que Dependabot marca como menor o de parche (las imágenes de Docker no traen

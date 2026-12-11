@@ -40,6 +40,22 @@ Estado de cada punto del plan general. Leyenda: ✅ cumplido · 🟡 parcial · 
 - GitHub → Settings → Rules: rama principal protegida (PR obligatorio, CI en verde, sin force push).
 - 2FA en GitHub y en cada proveedor.
 
+## Cómo cumplir los puntos más pedidos
+
+- **Rate limiting:** por cuenta e IP en el acceso; por persona (o IP) en toda la
+  app; más estricto en escrituras y descargas; respuesta 429 con `Retry-After`.
+- **Hashear contraseñas:** Argon2id (64 MB, 4 pasadas) y volver a cifrar al
+  entrar si cambia el costo.
+- **Encriptar datos sensibles:** cifrar en la base lo que no se busca
+  (teléfono, dirección, observaciones), HMAC para IP, TLS hacia la base, copias
+  cifradas y una forma documentada de rotar la llave.
+- **Proteger sesión:** cookie `__Host-` en producción y `Cache-Control: no-store`
+  en páginas con sesión.
+- **Cabeceras:** además de CSP y HSTS, `Cross-Origin-Opener-Policy`,
+  `Cross-Origin-Resource-Policy` y `X-Permitted-Cross-Domain-Policies`.
+
+En PHP hay archivos listos en [`extras/php/`](../extras/php/README.md).
+
 ## Qué significa cada punto nuevo
 
 - **Autorización por dueño (IDOR)**: ninguna consulta lee un registro solo por su id; siempre filtra también por el usuario de la sesión (`WHERE id = ? AND usuario_id = ?`). Lo ajeno responde 404, igual que lo inexistente, y cada ruta trae una prueba que la intenta con otra cuenta. Es distinto del control por ruta: una ruta puede exigir sesión y aun así dejar ver datos de otra persona.

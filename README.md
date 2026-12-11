@@ -138,6 +138,7 @@ tenga su propio comando (por ejemplo `npm run check`), se reemplaza ese paso.
 | [Diagramas](docs/DIAGRAMAS.md) | Diagramas en Mermaid de la arquitectura y de cada flujo |
 | [Despliegue](docs/DESPLIEGUE.md) | Cómo montarlo, variables, versiones y vuelta atrás |
 | [Seguridad](docs/SEGURIDAD_OWASP.md) | Estado de cada punto de seguridad |
+| [Dispositivos y velocidad](docs/RENDIMIENTO.md) | Diseño adaptable desde 320 px, PWA y rendimiento |
 | [Adoptar un repo existente](docs/ADOPTAR_REPO.md) | Cómo llevar a la plantilla un proyecto que ya tiene código |
 | [Base PHP](extras/php/README.md) | Calidad y seguridad mínimas para proyectos PHP |
 | [Base Java / Spring](extras/java/README.md) | Calidad y seguridad mínimas para proyectos Spring Boot |
