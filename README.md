@@ -41,7 +41,7 @@ script en Python o un ejercicio en C++.
 
 | Área | Qué incluye | Dónde |
 | --- | --- | --- |
-| Seguridad | Buscador de secretos sobre archivos, historial y build; CodeQL; OpenSSF Scorecard; Dependabot; política de reporte privado; tabla OWASP | [`scripts/check-secrets.mjs`](scripts/check-secrets.mjs), [`.github/workflows/`](.github/workflows/), [SECURITY.md](SECURITY.md), [SEGURIDAD_OWASP.md](docs/SEGURIDAD_OWASP.md) |
+| Seguridad | Buscador de secretos sobre archivos, historial y build; CodeQL; OpenSSF Scorecard; Dependabot con fusión automática si el CI pasa; política de reporte privado; tabla OWASP | [`scripts/check-secrets.mjs`](scripts/check-secrets.mjs), [`.github/workflows/`](.github/workflows/), [SECURITY.md](SECURITY.md), [SEGURIDAD_OWASP.md](docs/SEGURIDAD_OWASP.md) |
 | CI | Detecta el stack y corre pruebas, auditoría de dependencias y build; revisa los enlaces de la documentación | [`ci.yml`](.github/workflows/ci.yml) |
 | Versiones | Conventional Commits, SemVer, release automático al subir un tag `vX.Y.Z`, notas agrupadas y CHANGELOG | [`release.yml`](.github/workflows/release.yml), [CHANGELOG.md](CHANGELOG.md) |
 | Documentación | README del proyecto con todas sus secciones, arquitectura, despliegue, legal, decisiones (ADR) | [`.plantilla/README.md`](.plantilla/README.md), [`docs/`](docs/) |
@@ -91,7 +91,7 @@ en [docs/DIAGRAMAS.md](docs/DIAGRAMAS.md).
 ```
 .plantilla/            README del proyecto (el script lo pone en la raíz) e imagen para compartir
 .github/
-  workflows/           ci, codeql, scorecard, release
+  workflows/           ci, codeql, scorecard, release, dependabot-auto-merge
   ISSUE_TEMPLATE/      error y mejora (las vulnerabilidades van en privado)
   CODEOWNERS · FUNDING.yml · dependabot.yml · release.yml · pull_request_template.md
 .npmrc                 no instala versiones de npm con menos de 7 días
@@ -100,6 +100,7 @@ docs/
   adr/                 decisiones de arquitectura, una por archivo
 extras/i18n-react/     base de idiomas para copiar en src/ (opcional)
 extras/php/            PHPStan, Pint, PHPUnit y scripts de Composer para proyectos PHP
+extras/java/           Spotless, JaCoCo, Flyway, Spring Security y application.yml para Spring Boot
 scripts/               secretos, enlaces e inicio del proyecto, con sus pruebas
 ```
 
@@ -123,7 +124,7 @@ tenga su propio comando (por ejemplo `npm run check`), se reemplaza ese paso.
 | Si encuentra | Corre |
 | --- | --- |
 | `package.json` | `npm ci`, `npm audit`, typecheck, lint, pruebas y build |
-| `pom.xml` / `gradlew` | `mvn verify` / `./gradlew build` |
+| `pom.xml` / `gradlew` | Java 21 con `setup-java`; `./mvnw verify` (o `mvn verify`) / `./gradlew build` |
 | `composer.json` | PHP 8.4, `composer validate`, `composer audit`, Pint o PHP-CS-Fixer, PHPStan, Pest (cobertura ≥ 70 %) o PHPUnit, y Semgrep en lugar de CodeQL |
 | `pyproject.toml` / `requirements.txt` | `pip-audit` y pytest |
 | `CMakeLists.txt` | build y CTest |
@@ -140,6 +141,7 @@ tenga su propio comando (por ejemplo `npm run check`), se reemplaza ese paso.
 | [Dispositivos y velocidad](docs/RENDIMIENTO.md) | Diseño adaptable desde 320 px, PWA y rendimiento |
 | [Adoptar un repo existente](docs/ADOPTAR_REPO.md) | Cómo llevar a la plantilla un proyecto que ya tiene código |
 | [Base PHP](extras/php/README.md) | Calidad y seguridad mínimas para proyectos PHP |
+| [Base Java / Spring](extras/java/README.md) | Calidad y seguridad mínimas para proyectos Spring Boot |
 | [Legal](docs/LEGAL.md) | Privacidad, datos personales y licencias |
 | [Idiomas](docs/IDIOMAS.md) | Detección del idioma, selector y diccionarios |
 | [Decisiones (ADR)](docs/adr/README.md) | Por qué se eligió cada pieza importante |

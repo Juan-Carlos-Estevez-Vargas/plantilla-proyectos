@@ -7,6 +7,7 @@ Estado de cada punto del plan general. Leyenda: ✅ cumplido · 🟡 parcial · 
 | Ocultar API keys | ❌ | | |
 | Eliminar secretos de git | 🟡 | `scripts/check-secrets.mjs --history` en CI | CI |
 | Row level security / autorización por fila | ❌ | | |
+| Autorización por dueño (IDOR) | ❌ | | |
 | Encriptar datos sensibles | ❌ | | |
 | Bloquear manipulación de campos | ❌ | | |
 | Proteger sesión y cookies | ❌ | | |
@@ -20,11 +21,13 @@ Estado de cada punto del plan general. Leyenda: ✅ cumplido · 🟡 parcial · 
 | Errores sin detalles internos | ❌ | | |
 | Validar inputs | ❌ | | |
 | Sanitizar contenido | ❌ | | |
+| Inyección en CSV exportado | ❌ | | |
+| Redirecciones solo internas | ❌ | | |
 | Restringir archivos | ❌ | | |
 | Forzar HTTPS | ❌ | | |
 | Cabeceras de seguridad | ❌ | | |
 | Auditoría de acciones de administración | ❌ | | |
-| Escanear dependencias | 🟡 | Dependabot + auditoría en CI | CI |
+| Escanear dependencias | 🟡 | Dependabot + auditoría en CI; sus PR se fusionan solos (squash) cuando el CI del PR pasa, salvo versiones mayores | CI, `dependabot-auto-merge.yml` |
 | Análisis de código | ✅ | CodeQL en cada PR y cada semana; en PHP, Semgrep en CI (CodeQL no lo soporta) | `codeql.yml`, `ci.yml` |
 | Puntaje de prácticas del repo | ✅ | OpenSSF Scorecard | `scorecard.yml` |
 | Mínimo privilegio en CI | ✅ | `permissions: contents: read` por defecto; escritura solo en el job que la necesita | `.github/workflows/` |
@@ -55,6 +58,9 @@ En PHP hay archivos listos en [`extras/php/`](../extras/php/README.md).
 
 ## Qué significa cada punto nuevo
 
+- **Autorización por dueño (IDOR)**: ninguna consulta lee un registro solo por su id; siempre filtra también por el usuario de la sesión (`WHERE id = ? AND usuario_id = ?`). Lo ajeno responde 404, igual que lo inexistente, y cada ruta trae una prueba que la intenta con otra cuenta. Es distinto del control por ruta: una ruta puede exigir sesión y aun así dejar ver datos de otra persona.
+- **Inyección en CSV exportado**: una celda que empieza con `=`, `+`, `-` o `@` se ejecuta como fórmula al abrirla en Excel. Se le antepone `'` (salvo teléfonos como `+57 300…`).
+- **Redirecciones solo internas**: un parámetro `volver`, `next` o `redirect` solo acepta rutas que empiezan con `/` y no con `//`.
 - **Tokens CSRF**: todo formulario que cambia datos lleva un token de la sesión y el servidor lo revisa. Borrar o editar nunca va por GET.
 - **Control de acceso en cada ruta**: un middleware revisa sesión y rol antes de cada página o endpoint; abrir una URL directa no salta el login.
 - **Recuperación de cuenta segura**: enlace por correo con token aleatorio, de un solo uso y con expiración. Nada de preguntas de seguridad.
